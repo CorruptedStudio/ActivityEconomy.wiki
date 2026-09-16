@@ -1,124 +1,87 @@
-Welcome to the official **ActivityEconomy** documentation.
+**Passive, automatic economy rewards for normal Minecraft gameplay.**
 
-ActivityEconomy is a passive economy plugin for Paper that automatically rewards players for normal Minecraft gameplay.
+ActivityEconomy rewards players automatically when they perform configured activities such as mining, building, crafting, fishing, enchanting, brewing, traveling, and remaining active on the server.
 
-There are no jobs, professions, job selection, GUIs, or manual reward claims.
-
----
-
-# Wiki Navigation
-
-* [[Getting Started](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#getting-started)](#getting-started)
-* [[Requirements](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#requirements)](#requirements)
-* [[Installation](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#installation)](#installation)
-* [[Configuration](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#configuration)](#configuration)
-* [[Activities](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#activities)](#activities)
-* [[Economy System](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#economy-system)](#economy-system)
-* [[Reward Scaling](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#reward-scaling)](#reward-scaling)
-* [[Hourly Limits](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#hourly-limits)](#hourly-limits)
-* [[Anti-Exploit Protection](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#anti-exploit-protection)](#anti-exploit-protection)
-* [[Worlds & Multipliers](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#worlds--multipliers)](#worlds--multipliers)
-* [[Permissions](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#permissions)](#permissions)
-* [[Commands](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#commands)](#commands)
-* [[Action Bar](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#action-bar)](#action-bar)
-* [[PlaceholderAPI](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#placeholderapi)](#placeholderapi)
-* [[Economy Integrations](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#economy-integrations)](#economy-integrations)
-* [[SQLite & Storage](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#sqlite--storage)](#sqlite--storage)
-* [[Troubleshooting](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#troubleshooting)](#troubleshooting)
-* [[Compatibility](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#compatibility)](#compatibility)
-* [[FAQ](https://chatgpt.com/c/6aa597f3-819c-83e8-b439-8d39c15cc420#faq)](#faq)
+> **ActivityEconomy is not a Jobs plugin.**
+>
+> Players do not choose jobs, join professions, open job GUIs, start activities, or manually claim rewards.
 
 ---
 
-# Getting Started
+## Overview
 
-## What is ActivityEconomy?
-
-ActivityEconomy automatically rewards players for normal Minecraft activities.
-
-For example:
+The plugin follows a simple process:
 
 ```text
-Player joins
-    ↓
-Player mines
-    ↓
-Reward calculated
-    ↓
-Money deposited
-    ↓
-Action bar notification
+Player plays normally
+        ↓
+ActivityEconomy detects an activity
+        ↓
+Reward is calculated
+        ↓
+Multipliers and scaling are applied
+        ↓
+Rolling hourly limit is checked
+        ↓
+Money is deposited
+        ↓
+Statistics are stored
+        ↓
+Action bar displays the reward
 ```
 
-The player does not need to start an activity or claim anything manually.
-
-## What ActivityEconomy is NOT
-
-ActivityEconomy is deliberately **not a jobs system**.
-
-There are:
-
-* No professions
-* No jobs
-* No job selection
-* No `/jobs join`
-* No job GUI
-* No manual reward claiming
-
-The system is designed around passive automatic rewards.
+The goal is to add an automatic source of economy income without turning normal gameplay into a job-selection system.
 
 ---
 
 # Requirements
 
-## Server
+### Server
 
-* Paper 1.21.x
-* Java 21
+* Paper **1.21.x**
+* Java **21**
 
-## Required Economy Components
+### Required for Economy Rewards
 
-For money rewards:
+* **Vault**
+* A **Vault-compatible economy provider**
 
-* Vault
-* A Vault-compatible economy provider
-
-## Optional Integrations
+### Optional Integrations
 
 * PlaceholderAPI
 * WorldGuard
 
-## Supported Economy Providers
+### Supported Economy Integrations
 
-ActivityEconomy can work with:
+ActivityEconomy supports economy providers through Vault, including:
 
-* EssentialsX Economy through Vault
-* CMI Economy through Vault
-* CoinEngine when it registers a Vault Economy service
+* EssentialsX Economy
+* CMI Economy
+* CoinEngine when it exposes a Vault Economy service
 
-EssentialsX and CMI are not hard dependencies.
+EssentialsX and CMI are **not hard dependencies**.
 
 ---
 
 # Installation
 
-## 1. Install Paper
+### 1. Install the dependencies
 
-Run ActivityEconomy on a supported Paper 1.21.x server.
+Install:
 
-## 2. Install Java 21
+```text
+Vault
+Your Vault-compatible economy provider
+```
 
-ActivityEconomy is built for Java 21.
+For optional integrations, install:
 
-## 3. Install Vault
+```text
+PlaceholderAPI
+WorldGuard
+```
 
-Vault is required for economy rewards.
-
-## 4. Install an Economy Provider
-
-Install a Vault-compatible economy provider such as an economy supplied through EssentialsX or CMI.
-
-## 5. Install ActivityEconomy
+### 2. Install ActivityEconomy
 
 Place:
 
@@ -132,87 +95,65 @@ inside:
 /plugins/
 ```
 
-Start the server.
+### 3. Start the server
 
-## 6. Configure
+Start the Paper server and allow ActivityEconomy to generate its configuration files.
 
-After the first startup, configure the generated ActivityEconomy files.
+### 4. Configure the plugin
 
-## 7. Verify the Economy
-
-Check the console and confirm that ActivityEconomy has successfully connected to an economy provider.
-
----
-
-# Configuration
-
-ActivityEconomy is designed to allow server owners to tune rewards without modifying the source code.
-
-The main configuration controls include:
-
-* Activity rewards
-* Activity weights
-* Economy balancing
-* Hourly limits
-* Reward scaling
-* Permission multipliers
-* World multipliers
-* Action-bar messages
-* Anti-exploit settings
-* AFK behaviour
-* Activity enable/disable settings
-
-Configuration structure may vary by release. Always use the configuration files generated by your installed version.
+Open the generated ActivityEconomy configuration and adjust rewards, limits, multipliers, activities, and messages for your server.
 
 ---
 
 # Activities
 
-ActivityEconomy currently supports passive rewards for:
+ActivityEconomy currently supports automatic rewards for the following activities.
 
 ## Playtime
 
 Players can receive rewards for remaining actively online.
 
-Playtime rewards are configurable and can be affected by the plugin's activity and economy settings.
+Playtime rewards can be configured according to the server's economy.
 
 ## Block Breaking
 
 Players can receive rewards for breaking configured blocks.
 
-Rewards can be configured around individual block types and reward values.
+Rewards can be configured for specific block types and values.
 
 ## Block Placing
 
 Players can receive rewards for legitimate building activity.
 
-ActivityEconomy tracks player-placed blocks so that repetitive:
+ActivityEconomy tracks player-placed blocks to prevent this exploit:
 
 ```text
 Place
-↓
+ ↓
 Break
-↓
+ ↓
 Place
-↓
+ ↓
 Break
+ ↓
+Infinite rewards
 ```
 
-loops cannot continuously generate money.
+Tracked placed blocks prevent repeated placement and breaking from becoming an unlimited source of money.
 
 ## Crafting
 
-Players can receive rewards for crafting configured items or recipes.
+Players can receive rewards when crafting configured items or recipes.
 
 ## Fishing
 
 Players can receive rewards for successful fishing activity.
 
-Anti-abuse protections can prevent repetitive fishing behaviour from becoming an unlimited money source.
+Fishing protections are included to reduce repetitive or automated farming.
 
 ## Enchanting
 
-Players can receive rewards for enchanting activity according to the configured reward system.
+Players can receive rewards for successful enchanting activity.
 
 ## Brewing
 
@@ -222,39 +163,41 @@ Players can receive rewards for brewing activity.
 
 Players can receive rewards for legitimate movement over distance.
 
-The travel system is designed to avoid rewarding invalid movement such as teleportation-based travel farming.
+The travel system includes protections against invalid movement and teleport-based farming.
 
 ---
 
 # Economy System
 
-ActivityEconomy uses Vault as its primary economy interface.
+ActivityEconomy uses **Vault** as the main economy interface.
 
 ```text
 ActivityEconomy
-       ↓
-      Vault
-       ↓
+      ↓
+     Vault
+      ↓
 Economy Provider
 ```
 
-This allows the plugin to remain independent from a specific economy plugin.
+This allows ActivityEconomy to work with different economy plugins without requiring direct dependencies on each provider.
 
-## Economy Transaction Safety
+### Transaction handling
 
-The reward transaction is deposited first and recorded in SQLite afterward.
+The economy transaction is processed first.
 
-This means a failed economy transaction cannot simply increase the stored reward ledger.
+After the transaction succeeds, the reward is written to the SQLite ledger.
 
-Monetary calculations use `BigDecimal` internally.
+This prevents a failed economy transaction from incorrectly increasing stored earnings.
+
+All internal monetary calculations use `BigDecimal`.
 
 ---
 
 # Economy Balancing
 
-ActivityEconomy provides administrator-facing balancing controls.
+ActivityEconomy provides automatic reward scaling and configurable economy limits.
 
-For example:
+Example:
 
 ```yaml
 economy-balance:
@@ -262,73 +205,73 @@ economy-balance:
   maximum-per-hour: 100.0
 ```
 
+### Target
+
 The target represents the intended normal earning level.
 
-The maximum represents the hard hourly earning boundary.
+### Maximum
 
-The plugin does not guarantee that every player will earn exactly the target amount every hour.
+The maximum represents the hard rolling earning limit.
 
-Different players perform different activities at different frequencies.
+The target is **not a guaranteed salary**. Different players perform different activities at different rates, so actual income can vary.
+
+---
+
+# Rolling 60-Minute Limit
+
+ActivityEconomy uses a **rolling 60-minute earning window**.
+
+Example:
+
+```text
+Maximum: $100.00
+
+Already earned: $96.50
+
+Remaining: $3.50
+```
+
+If the next calculated reward is `$10.00`, the plugin can only pay the remaining `$3.50`.
+
+Once older earnings leave the rolling 60-minute window, that portion of the allowance becomes available again.
+
+This provides a hard economy-level protection against unlimited reward generation.
 
 ---
 
 # Reward Scaling
 
-Rewards can be reduced as the player approaches the configured hourly limit.
+Rewards can be reduced as a player approaches the hourly maximum.
 
-Example concept:
-
-```text
-Low hourly earnings
-    ↓
-Normal rewards
-
-Higher hourly earnings
-    ↓
-Reduced rewards
-
-Near hourly limit
-    ↓
-Very small rewards
-
-Hourly limit reached
-    ↓
-No additional economic reward
-```
-
-The scaling curve is configurable.
-
-The rolling hourly maximum remains the hard safety boundary.
-
----
-
-# Hourly Limits
-
-ActivityEconomy maintains a rolling 60-minute earning budget.
-
-Example:
+Conceptually:
 
 ```text
-Hourly maximum: $100.00
+Low earnings
+    ↓
+Normal reward
 
-Player has earned:
-$96.50
+Higher earnings
+    ↓
+Reduced reward
 
-Remaining:
-$3.50
+Near maximum
+    ↓
+Very small reward
+
+Maximum reached
+    ↓
+No further reward
 ```
 
-If the next calculated reward is `$10.00`, the actual reward can be limited to the remaining `$3.50`.
+The scaling behaviour is configurable.
 
-This prevents a player from exceeding the configured hourly maximum through repeated activities.
-
-The system uses a rolling window rather than simply resetting at the beginning of every clock hour.
+The rolling hourly maximum remains the final safety boundary.
 
 ---
 
 # Activity Weights
 
-Activity weights provide an administrator-facing balancing mechanism.
+Activity weights allow administrators to define the relative importance of different activities.
 
 Example:
 
@@ -344,78 +287,145 @@ activity-weights:
   brewing: 10
 ```
 
-Weights are used as part of the balancing model.
+Weights are part of the administrator-facing balancing system.
 
-The plugin also provides configurable event reward rates because different activities occur at very different frequencies.
+Because different activities occur at different frequencies, the plugin also uses configurable reward rates rather than relying only on a percentage split.
+
+---
+
+# Multipliers
+
+## Permission Multipliers
+
+Different permission groups can receive configurable reward multipliers.
+
+Example:
+
+```text
+Default → 1.00x
+VIP     → 1.25x
+MVP     → 1.50x
+```
+
+Permission multipliers can be configured by the administrator.
+
+The hourly maximum still applies unless a bypass is explicitly configured.
+
+## World Multipliers
+
+Rewards can also be modified by world.
+
+Example:
+
+```text
+survival      → 1.0x
+resource_world → 0.5x
+creative      → disabled
+```
+
+This is useful when servers have separate resource or gameplay worlds.
 
 ---
 
 # Anti-Exploit Protection
 
-Anti-exploit protection is an important part of ActivityEconomy's design.
+ActivityEconomy includes several protections designed to prevent automated reward farming.
 
-## Player-Placed Blocks
+### Player-Placed Blocks
 
-Placed blocks are tracked to prevent infinite building loops from generating unlimited money.
+Prevents:
 
-## AFK Behaviour
+```text
+Place → Break → Place → Break
+```
 
-AFK players can be excluded from activity rewards according to configuration.
+from continuously producing rewards.
 
-## Movement Exploits
+### AFK Protection
 
-Travel rewards should not be generated through:
+AFK players can be prevented from receiving activity rewards according to the configured behaviour.
+
+### Travel Protection
+
+Travel rewards are protected against methods such as:
 
 * Teleports
 * Server transfers
 * Fake movement
-* Extremely abnormal movement
-* Repeated tiny movement patterns
+* Abnormal movement
+* Repetitive movement
 
-## Fishing
+### Fishing Protection
 
-Repeated fishing activity can be restricted using the plugin's protection mechanisms.
+Suspicious repetitive fishing behaviour can be restricted.
 
-## Hourly Economy Protection
+### Hourly Budget
 
-Even when an activity bypasses another protection layer, the rolling hourly budget provides an additional economic limit.
+The rolling 60-minute limit provides an additional economy-wide safety boundary.
 
 ---
 
-# Worlds & Multipliers
+# Commands
 
-Rewards can be modified based on world.
-
-Example concept:
+### Statistics
 
 ```text
-Survival
-Multiplier: 1.0
-
-Resource World
-Multiplier: 0.5
-
-Creative
-Disabled
+/activityeconomy stats [player]
 ```
 
-Permission-based multipliers can also be configured.
+Displays ActivityEconomy statistics.
 
-Example:
+### Information
 
 ```text
-Default: 1.0x
-VIP:     1.25x
-MVP:     1.50x
+/activityeconomy info [player]
 ```
 
-Permission multipliers still respect the hourly maximum unless an administrator explicitly configures a bypass.
+Displays player economy/activity information.
+
+### Debug
+
+```text
+/activityeconomy debug [player]
+```
+
+Displays reward calculation and activity debugging information.
+
+### Reload
+
+```text
+/activityeconomy reload
+```
+
+Reloads supported configuration.
+
+### Pause
+
+```text
+/activityeconomy pause
+```
+
+Temporarily stops rewards.
+
+### Resume
+
+```text
+/activityeconomy resume
+```
+
+Resumes rewards.
+
+### Toggle
+
+```text
+/activityeconomy toggle <activity>
+```
+
+Enables or disables an activity.
 
 ---
 
 # Permissions
-
-Main permission nodes include:
 
 ```text
 activityeconomy.admin
@@ -426,67 +436,7 @@ activityeconomy.bypass
 activityeconomy.multiplier.<name>
 ```
 
-Administrators should grant only the permissions required for each role.
-
----
-
-# Commands
-
-## Statistics
-
-```text
-/activityeconomy stats [player]
-```
-
-Displays player or global economy statistics depending on usage.
-
-## Information
-
-```text
-/activityeconomy info [player]
-```
-
-Displays information about the player's ActivityEconomy data.
-
-## Debug
-
-```text
-/activityeconomy debug [player]
-```
-
-Used to inspect reward calculations and activity information.
-
-## Reload
-
-```text
-/activityeconomy reload
-```
-
-Reloads supported configuration.
-
-## Pause
-
-```text
-/activityeconomy pause
-```
-
-Temporarily pauses rewards.
-
-## Resume
-
-```text
-/activityeconomy resume
-```
-
-Resumes rewards.
-
-## Toggle Activity
-
-```text
-/activityeconomy toggle <activity>
-```
-
-Enables or disables an activity handler.
+Use the smallest permission set necessary for each staff role.
 
 ---
 
@@ -499,8 +449,6 @@ Example:
 ```text
 +$0.25 | This hour: $42.35/$100.00
 ```
-
-The action bar is configurable.
 
 Available reward placeholders include:
 
@@ -515,7 +463,7 @@ Available reward placeholders include:
 %currency%
 ```
 
-The system can also combine rapid reward events to reduce action-bar spam.
+The action bar can be configured to reduce excessive notifications when multiple rewards occur quickly.
 
 ---
 
@@ -523,7 +471,7 @@ The system can also combine rapid reward events to reduce action-bar spam.
 
 PlaceholderAPI is optional.
 
-When installed, ActivityEconomy can provide placeholders such as:
+When installed, ActivityEconomy provides placeholders such as:
 
 ```text
 %activityeconomy_hourly_earned%
@@ -534,7 +482,7 @@ When installed, ActivityEconomy can provide placeholders such as:
 %activityeconomy_activity%
 ```
 
-These can be used by compatible scoreboard, tab, hologram, GUI, and other plugins.
+These can be used by other plugins that support PlaceholderAPI.
 
 ---
 
@@ -546,35 +494,35 @@ Vault is the primary economy integration layer.
 
 ## EssentialsX
 
-EssentialsX Economy is supported through Vault.
+EssentialsX Economy works through Vault.
 
-EssentialsX is not required directly by ActivityEconomy.
+EssentialsX is not a hard dependency.
 
 ## CMI
 
-CMI Economy is supported through Vault.
+CMI Economy works through Vault.
 
-CMI is not required directly by ActivityEconomy.
+CMI is not a hard dependency.
 
 ## CoinEngine
 
 CoinEngine is supported when it registers a Vault Economy service.
 
-ActivityEconomy does not assume or invent a direct CoinEngine API.
+ActivityEconomy does **not** rely on an undocumented or invented direct CoinEngine API.
 
-If a particular CoinEngine setup does not expose an appropriate Vault economy service, a compatible Vault bridge is required.
+If the installed CoinEngine version does not expose a usable Vault economy service, an appropriate Vault bridge is required.
 
 ---
 
-# SQLite & Storage
+# Storage
 
-ActivityEconomy uses SQLite for persistent player data.
+ActivityEconomy uses **SQLite** for persistent data.
 
-Player state is cached while players are online and flushed on quit or plugin shutdown.
+Player state is cached while players are online.
 
-SQLite writes are kept off the event thread for reward updates.
+Database updates are performed asynchronously where appropriate so reward events do not perform blocking database work on the main server thread.
 
-Stored information includes relevant player economy and activity statistics as well as anti-exploit state.
+Persistent data includes activity and economy statistics as well as relevant anti-exploit state.
 
 ---
 
@@ -582,39 +530,38 @@ Stored information includes relevant player economy and activity statistics as w
 
 ActivityEconomy is designed for production Paper servers.
 
-The implementation aims to avoid:
+The implementation avoids unnecessary:
 
-* Blocking database operations on the main thread
-* Excessive work on frequent events
-* Unnecessary PlaceholderAPI parsing
-* Excessive per-player memory usage
-
-Player data is cached while online to avoid repeatedly querying persistent storage during gameplay.
+* Synchronous database operations
+* Repeated storage queries
+* Excessive per-player memory use
+* Console logging for every reward
+* Expensive processing where it is not required
 
 ---
 
 # Debugging
 
-Debug logging can be enabled when troubleshooting reward calculations.
+Debug mode can be used to inspect reward calculations.
 
-A debug entry can expose information such as:
+Debug information can include:
 
 ```text
 Activity
 Base reward
 Scaling multiplier
 Final reward
-Current hourly earnings
-Hourly maximum
+Hourly earnings
+Hourly limit
 ```
 
-Normal operation should not spam the console with individual reward events.
+Normal operation does not need to print every reward to the console.
 
 ---
 
 # Troubleshooting
 
-## No Money Is Being Given
+## No rewards are being paid
 
 Check:
 
@@ -622,123 +569,107 @@ Check:
 2. A Vault-compatible economy provider is installed.
 3. The economy provider successfully registered with Vault.
 4. ActivityEconomy is enabled.
-5. Rewards are not paused.
-6. The activity is enabled.
+5. Rewards have not been paused.
+6. The relevant activity is enabled.
 7. The player has not reached the hourly limit.
 
-## Rewards Stop Increasing
+## Rewards stop unexpectedly
 
-Check the player's rolling hourly earnings.
+Check the player's current rolling 60-minute earnings.
 
-The configured hourly maximum prevents additional rewards once the remaining budget reaches zero.
+The configured maximum prevents additional economic rewards when the remaining allowance reaches zero.
 
-## CoinEngine Is Not Working
+## CoinEngine is not detected
 
-Check whether the installed CoinEngine version exposes a compatible Vault Economy service.
+Verify that the installed CoinEngine version exposes a compatible Vault economy service.
 
-If it does not, a Vault-compatible bridge is required.
+If it does not, a suitable Vault bridge is required.
 
-## PlaceholderAPI Placeholders Do Not Work
+## PlaceholderAPI placeholders do not work
 
-Confirm that PlaceholderAPI is installed and enabled before ActivityEconomy.
+Verify that PlaceholderAPI is installed and enabled before ActivityEconomy.
 
 ---
 
 # Compatibility
 
-ActivityEconomy targets:
+### Tested Environment
 
 ```text
 Paper 1.21.x
-Java 21
-```
-
-The current release was tested on:
-
-```text
 Paper 26.2
 Latest build at testing time
 Java 21
 ```
 
-Compatibility with other server implementations and builds may vary.
+ActivityEconomy is developed for Paper 1.21.x.
+
+Compatibility with other server implementations or other builds may vary.
 
 ---
 
-# FAQ
+# Building From Source
 
-## Is ActivityEconomy a Jobs plugin?
-
-No.
-
-It does not use professions, jobs, job selection, or job GUIs.
-
-## Do players need to run a command to earn?
-
-No.
-
-Rewards are generated automatically from configured gameplay activities.
-
-## Do players need to claim rewards?
-
-No.
-
-Rewards are deposited automatically through the configured economy provider.
-
-## Can I set an hourly maximum?
-
-Yes.
-
-ActivityEconomy supports a rolling 60-minute earning limit.
-
-## Can I disable individual activities?
-
-Yes.
-
-Use the activity configuration or:
-
-```text
-/activityeconomy toggle <activity>
-```
-
-## Can I use EssentialsX Economy?
-
-Yes, through Vault.
-
-## Can I use CMI Economy?
-
-Yes, through Vault.
-
-## Does it store data after a restart?
-
-Yes.
-
-Persistent player data is stored using SQLite.
-
----
-
-# Development
-
-## Build Requirements
+Requirements:
 
 * Java 21
 * Maven
 
-Build the project with:
+Build with:
 
 ```bash
 mvn package
 ```
 
-The distributable JAR is generated in:
+The distributable JAR is generated at:
 
 ```text
 target/activityeconomy-1.0.0.jar
 ```
 
-## Source Repository
+The repository contains the source project, build configuration, plugin configuration, and documentation.
 
-This repository contains the complete ActivityEconomy source project, build configuration, plugin configuration, and documentation.
+---
+
+# FAQ
+
+### Is ActivityEconomy a Jobs plugin?
+
+No.
+
+There are no jobs or professions.
+
+### Do players need to select an activity?
+
+No.
+
+Configured activities are detected automatically.
+
+### Do players need to claim rewards?
+
+No.
+
+Rewards are deposited automatically.
+
+### Can I set an hourly maximum?
+
+Yes.
+
+ActivityEconomy uses a rolling 60-minute earning limit.
+
+### Can I use EssentialsX?
+
+Yes, through Vault.
+
+### Can I use CMI?
+
+Yes, through Vault.
+
+### Does ActivityEconomy save player data?
+
+Yes.
+
+Persistent data is stored using SQLite.
 
 ---
 
@@ -746,4 +677,18 @@ This repository contains the complete ActivityEconomy source project, build conf
 
 ## ActivityEconomy 1.0.0
 
-Initial public release featuring passive activity rewards, economy integration, persistent SQLite storage, rolling hourly limits, reward scaling, activity controls, action-bar notifications, and anti-exploit protection.
+Initial release featuring:
+
+* Passive activity rewards
+* Vault economy integration
+* EssentialsX and CMI compatibility
+* CoinEngine Vault compatibility
+* SQLite persistence
+* Rolling 60-minute earning limit
+* Reward scaling
+* Activity weighting
+* Permission and world multipliers
+* Anti-exploit protection
+* Action-bar notifications
+* PlaceholderAPI support
+* Administrative commands
